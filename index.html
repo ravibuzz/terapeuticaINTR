@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Interativo de Farmacologia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .option-btn {
+            transition: all 0.3s ease;
+            transform-style: preserve-3d;
+        }
+        .option-btn:hover:not([disabled]) {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .explanation-card {
+            background-color: #f8f9fa;
+            border-left: 4px solid #6c757d;
+        }
+        .correct-explanation {
+            border-left-color: #198754;
+            background-color: #e8f5e9;
+        }
+        .incorrect-explanation {
+             border-left-color: #dc3545;
+             background-color: #fdeeee;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <header class="bg-white shadow-md sticky top-0 z-10">
+        <div class="container mx-auto px-4 py-5 text-center">
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-700">Quiz Interativo de Farmacologia</h1>
+            <p class="text-md text-gray-500 mt-1">Teste seus conhecimentos com questões de nível superior.</p>
+        </div>
+    </header>
+
+    <main id="quiz-container" class="container mx-auto p-4 md:p-8">
+        <!-- O conteúdo do quiz será gerado pelo JavaScript aqui -->
+    </main>
+
+    <footer class="text-center py-6 bg-gray-800 text-white mt-12">
+        <p>&copy; 2024 - Ferramenta de Estudos de Farmacologia</p>
+    </footer>
+
+    <script>
+        // <!-- DADOS DO QUIZ -->
+        const quizData = [
+            {
+                module: "Módulo 1: Conceitos Fundamentais e Tipos de Terapêutica",
+                questions: [
+                    {
+                        question: "Um estudante de medicina, após uma noite de estudos, consome uma xícara de café forte e decide tirar um \"coffee nap\" de 20 minutos. Considerando os mecanismos de ação da adenosina e da cafeína descritos, qual a justificativa farmacológica mais precisa para a potencial eficácia aumentada desta prática?",
+                        options: [
+                            { text: "A cafeína, por ser quimicamente idêntica à adenosina, substitui-a nos receptores cerebrais, e o cochilo potencializa seu efeito agonista, aumentando a estimulação cerebral.", isCorrect: false },
+                            { text: "O cochilo inicial promove uma liberação maciça de adenosina, saturando seus receptores. Ao acordar, a cafeína encontra mais receptores disponíveis para exercer seu efeito estimulante.", isCorrect: false },
+                            { text: "Durante o cochilo, os níveis de adenosina circulante diminuem, reduzindo a competição pelos receptores cerebrais. Isso coincide com o tempo que a cafeína leva para atravessar a barreira hematoencefálica, permitindo que ela se ligue a mais receptores desocupados e exerça seu efeito antagonista.", isCorrect: true },
+                            { text: "A cafeína atua como um agonista dos receptores de adenosina, promovendo um efeito sedativo inicial que facilita o cochilo. Ao acordar, o metabolismo da cafeína gera um composto estimulante.", isCorrect: false }
+                        ],
+                        explanations: [
+                            "**Incorreto.** A cafeína não é idêntica à adenosina, embora tenha estrutura semelhante. Crucialmente, ela atua como um **antagonista** (bloqueador) competitivo, e não um agonista (ativador). Seu efeito é de estimulação, o oposto de um efeito sedativo.",
+                            "**Incorreto.** O cochilo e o repouso fazem o oposto: eles diminuem os níveis de adenosina no cérebro, que é o neurotransmissor que sinaliza cansaço. A prática visa justamente 'limpar' os receptores para a chegada da cafeína.",
+                            "**Correto.** Esta é a explicação precisa. O sono de curta duração (nap) reduz a adenosina e desocupa seus receptores. Enquanto isso, a cafeína está sendo absorvida e transportada para o cérebro. Ao chegar, encontra menos competição, maximizando seu efeito antagonista e a sensação de alerta ao acordar.",
+                            "**Incorreto.** A cafeína é um estimulante desde o início, seu mecanismo não envolve um efeito sedativo inicial. Seu efeito principal é bloquear os receptores de adenosina, não ativá-los."
+                        ]
+                    },
+                    {
+                        question: "Um paciente com artrite reumatoide é tratado com Adalimumabe, um anticorpo monoclonal. Com base na definição de biofármacos, qual característica fundamental distingue este tipo de tratamento dos medicamentos alopáticos convencionais, como um anti-inflamatório sintético?",
+                        options: [
+                            { text: "Biofármacos são sempre moléculas pequenas e de estrutura simples, o que garante alta especificidade e menos efeitos adversos.", isCorrect: false },
+                            { text: "A produção de biofármacos ocorre a partir de organismos vivos ou suas células, resultando em moléculas grandes, complexas e sensíveis que exigem um controle de produção rigoroso.", isCorrect: true },
+                            { text: "Ao contrário dos medicamentos alopáticos que produzem efeitos opostos aos sintomas, os biofármacos seguem o princípio homeopático de \"o semelhante cura o semelhante\".", isCorrect: false },
+                            { text: "Biofármacos são exclusivamente derivados de plantas medicinais, como a espinheira-santa, e sua principal vantagem é a ausência total de efeitos adversos por serem \"naturais\".", isCorrect: false }
+                        ],
+                        explanations: [
+                            "**Incorreto.** O oposto é verdadeiro. Biofármacos, como anticorpos monoclonais, são moléculas extremamente grandes e complexas em comparação com os fármacos sintéticos convencionais.",
+                            "**Correto.** Esta é a definição precisa de biofármacos. Sua origem biotecnológica (a partir de células vivas) e sua complexidade estrutural são suas características distintivas, exigindo processos de fabricação e controle de qualidade muito mais complexos que os de fármacos de síntese química.",
+                            "**Incorreto.** Biofármacos são uma das ferramentas mais avançadas da medicina alopática (convencional). Eles atuam em alvos moleculares específicos para produzir um efeito contrário à doença, não seguindo princípios homeopáticos.",
+                            "**Incorreto.** Medicamentos derivados de plantas são fitoterápicos. Biofármacos são produtos da biotecnologia. Além disso, a ideia de que produtos 'naturais' são isentos de efeitos adversos é um equívoco perigoso."
+                        ]
+                    },
+                    {
+                        question: "Um paciente relata ao seu médico que está tratando sua ansiedade com chás de camomila e, para uma dor de cabeça, tomou um comprimido de paracetamol. Ele se refere a ambos como \"remédios\". Do ponto de vista técnico-farmacêutico, qual é a distinção correta entre os termos \"remédio\" e \"medicamento\"?",
+                         options: [
+                            { text: "\"Medicamento\" é qualquer recurso que alivia um problema, incluindo repouso e massagens, enquanto \"remédio\" é um produto com substância ativa e dose definidas, aprovado pela ANVISA.", isCorrect: false },
+                            { text: "\"Remédio\" e \"medicamento\" são termos sinônimos, sendo \"remédio\" a nomenclatura popular e \"medicamento\" a terminologia científica para o mesmo conceito.", isCorrect: false },
+                            { text: "\"Remédio\" é um termo amplo para qualquer recurso terapêutico que alivia um sintoma, enquanto \"medicamento\" é um produto farmacêutico padronizado com substância ativa, dose definida e aprovação por um órgão regulador.", isCorrect: true },
+                            { text: "Apenas produtos sintéticos são considerados \"medicamentos\", enquanto produtos de origem vegetal, como la fitoterapia, são classificados como \"remédios\".", isCorrect: false }
+                        ],
+                        explanations: [
+                            "**Incorreto.** As definições estão invertidas. 'Remédio' é o termo amplo.",
+                            "**Incorreto.** Embora usados como sinônimos no dia a dia, tecnicamente eles têm significados distintos. Todo medicamento é um remédio, mas nem todo remédio (como repouso ou uma massagem) é um medicamento.",
+                            "**Correto.** Esta é a distinção técnica precisa. O paracetamol é um medicamento (produto farmacêutico, com dose definida, aprovado pela ANVISA). O chá e o próprio paracetamol são considerados remédios (recursos que visam a cura ou alívio).",
+                            "**Incorreto.** A origem (sintética ou natural) não define o termo. Um fitoterápico industrializado, com dose padronizada e registro na ANVISA, é um medicamento."
+                        ]
+                    },
+                     {
+                        question: "A homeopatia se baseia no princípio \"o semelhante cura o semelhante\", utilizando substâncias em doses extremamente diluídas. Qual das seguintes afirmações descreve corretamente a situação da homeopatia segundo o texto?",
+                         options: [
+                            { text: "É a base da medicina moderna, com eficácia comprovada por evidências científicas robustas para uma ampla gama de doenças.", isCorrect: false },
+                            { text: "Sua eficácia é cientificamente indiscutível, pois mesmo em altíssimas diluições, a molécula da substância original permanece detectável e ativa.", isCorrect: false },
+                            { text: "Embora reconhecida como prática integrativa no Brasil, não há evidência científica robusta de sua eficácia além do efeito placebo, e muitas vezes não há molécula detectável da substância original no produto final.", isCorrect: true },
+                            { text: "É uma forma de fitoterapia que utiliza exclusivamente extratos de plantas em altas concentrações para tratar doenças.", isCorrect: false }
+                        ],
+                        explanations: [
+                           "**Incorreto.** A base da medicina moderna é a medicina baseada em evidências, que se apoia na alopatia.",
+                           "**Incorreto.** A falta de plausibilidade científica é um dos principais pontos de crítica. Nas diluições usadas (como 30CH), é estatisticamente improvável que reste uma única molécula da substância original.",
+                           "**Correto.** Esta alternativa reflete o consenso científico atual e o status da prática no Brasil, conforme descrito no material. É reconhecida, mas carece de evidências científicas de eficácia para além do efeito placebo.",
+                           "**Incorreto.** Homeopatia e fitoterapia são práticas distintas. A homeopatia usa diluições extremas e a fitoterapia usa extratos de plantas em concentrações farmacologicamente ativas."
+                        ]
+                    },
+                    {
+                        question: "O isolamento da morfina a partir da papoula (Papaver somniferum) em 1805 é um marco na história da farmacologia. Qual foi a principal consequência deste evento?",
+                         options: [
+                            { text: "Deu início à prática da homeopatia, ao permitir a diluição seriada de uma substância ativa pura.", isCorrect: false },
+                            { text: "Representou o primeiro fármaco purificado, sendo um ponto de partida fundamental para o desenvolvimento da indústria farmacêutica moderna.", isCorrect: true },
+                            { text: "Proibiu o uso de opioides na medicina devido ao seu alto potencial de dependência, levando à busca por alternativas sintéticas.", isCorrect: false },
+                            { text: "Estabeleceu a fitoterapia como a principal abordagem médica, desencorajando o isolamento de compostos ativos de plantas.", isCorrect: false }
+                        ],
+                        explanations: [
+                           "**Incorreto.** A homeopatia foi desenvolvida por Samuel Hahnemann no final do século 18, antes do isolamento da morfina, e segue princípios distintos.",
+                           "**Correto.** Isolar a morfina permitiu, pela primeira vez, administrar uma dose precisa de uma substância ativa pura, entender sua relação dose-resposta e padronizar tratamentos. Isso foi a semente da farmacologia e da indústria farmacêutica moderna.",
+                           "**Incorreto.** Pelo contrário, o isolamento da morfina e, posteriormente, da codeína, introduziu os opioides de forma massiva e controlada na prática médica como analgésicos potentes.",
+                           "**Incorreto.** O evento fez o oposto: incentivou a busca e o isolamento de princípios ativos de fontes naturais para criar medicamentos mais eficazes e padronizados."
+                        ]
+                    }
+                ]
+            },
+            {
+                module: "Módulo 2: Vias de Administração de Medicamentos",
+                questions: [
+                    {
+                        question: "Um paciente em uma situação de emergência, com uma crise de angina, necessita de um fármaco com início de ação quase imediato. Qual via de administração enteral é a mais apropriada para essa situação e qual sua principal vantagem farmacocinética?",
+                        options: [
+                            { text: "Via oral, pois a absorção lenta e gradual garante maior segurança e menor risco de reações adversas graves.", isCorrect: false },
+                            { text: "Via retal, pois é uma alternativa para pacientes com dificuldade de deglutição e garante uma absorção completa e previsível.", isCorrect: false },
+                            { text: "Via sublingual, pois proporciona absorção rápida diretamente para os vasos sanguíneos locais, evitando o metabolismo de primeira passagem hepático.", isCorrect: true },
+                            { text: "Via oral, administrada com bastante líquido para acelerar a dissolução e a passagem pelo fígado, onde o fármaco é ativado.", isCorrect: false }
+                        ],
+                        explanations: [
+                            "**Incorreto.** A via oral é inadequada para emergências devido ao seu lento início de ação e à variabilidade de absorção.",
+                            "**Incorreto.** A via retal possui absorção irregular e imprevisível, não sendo a primeira escolha para uma emergência que exige rapidez e precisão.",
+                            "**Correto.** A rica vascularização sob a língua permite que o fármaco seja absorvido diretamente para a circulação sistêmica, sem passar pelo fígado (efeito de primeira passagem). Isso garante um início de ação muito rápido, ideal para emergências como a crise de angina (ex: uso de nitratos).",
+                            "**Incorreto.** A via oral sempre sofre o efeito de primeira passagem, e a administração com líquido não altera essa rota metabólica fundamental nem a torna rápida o suficiente para uma emergência."
+                        ]
+                    },
+                    {
+                        question: "A administração de medicamentos pela via retal é uma alternativa em certas situações clínicas. Contudo, ela possui desvantagens importantes. Qual das seguintes opções descreve uma desvantagem farmacocinética e uma desvantagem prática desta via?",
+                        options: [
+                            { text: "Ação exclusivamente local, impedindo efeitos sistêmicos; e necessidade de administração com água.", isCorrect: false },
+                            { text: "Absorção irregular e incompleta, o que a torna imprevisível; e o potencial de desconforto e constrangimento para o paciente.", isCorrect: true },
+                            { text: "Metabolismo de primeira passagem mais acentuado que a via oral; e o alto custo dos supositórios.", isCorrect: false },
+                            { text: "Risco elevado de reações adversas imediatas e graves; e a necessidade de um profissional treinado para a aplicação.", isCorrect: false }
+                        ],
+                        explanations: [
+                            "**Incorreto.** A via retal pode ser usada para efeitos sistêmicos (ex: analgésicos) e não necessita de água.",
+                            "**Correto.** Farmacocineticamente, a principal desvantagem é a absorção errática e muitas vezes incompleta. Na prática, o desconforto e o constrangimento são barreiras significativas para a adesão do paciente.",
+                            "**Incorreto.** A via retal, na verdade, *reduz parcialmente* o metabolismo de primeira passagem, pois parte da drenagem venosa do reto não passa pelo fígado. Isso é uma vantagem, não uma desvantagem.",
+                            "**Incorreto.** O risco de reações imediatas e graves é a principal desvantagem da via intravenosa, não da retal."
+                        ]
+                    },
+                    {
+                        question: "Um paciente está utilizando um adesivo transdérmico de liberação controlada para uma terapia hormonal. Qual é a principal vantagem e a principal limitação desta forma de administração tópica?",
+                        options: [
+                            { text: "Vantagem: Início de ação imediato, comparável à via intravenosa. Limitação: Só pode ser usado para efeitos locais.", isCorrect: false },
+                            { text: "Vantagem: Liberação lenta e constante do fármaco, evitando o metabolismo de primeira passagem. Limitação: Apenas fármacos potentes e lipossolúveis são adequados para esta via.", isCorrect: true },
+                            { text: "Vantagem: Baixo custo e facilidade de aplicação em qualquer condição de pele. Limitação: Absorção sistêmica é sempre indesejada e perigosa.", isCorrect: false },
+                            { text: "Vantagem: Permite a administração de grandes volumes de substâncias. Limitação: Requer aplicações frequentes ao longo do dia.", isCorrect: false }
+                        ],
+                        explanations: [
+                           "**Incorreto.** A ação é lenta e gradual, não imediata. E os adesivos são projetados para efeitos sistêmicos.",
+                           "**Correto.** A grande vantagem é manter níveis plasmáticos estáveis do fármaco por um longo período (dias) e evitar o metabolismo hepático de primeira passagem. A limitação é que a pele é uma barreira eficaz, então o fármaco precisa ser lipossolúvel para atravessá-la e potente o suficiente para que a pequena quantidade absorvida seja eficaz.",
+                           "**Incorreto.** A pele deve estar intacta e limpa para aplicação, e a absorção sistêmica é o objetivo desejado nesses sistemas. Além disso, não são necessariamente de baixo custo.",
+                           "**Incorreto.** A via transdérmica é para microgramas ou miligramas de fármaco, não grandes volumes. A principal vantagem é justamente a aplicação infrequente (dias), não frequente."
+                        ]
+                    },
+                    {
+                        question: "Um paciente com crise asmática grave chega à emergência. O médico precisa administrar um broncodilatador para um efeito rápido e direto nos pulmões, minimizando os efeitos colaterais sistêmicos. Qual via é a mais indicada e por quê?",
+                        options: [
+                            { text: "Via intravenosa, pois garante 100% de biodisponibilidade e a dose mais precisa.", isCorrect: false },
+                            { text: "Via oral, pois é a mais segura e permite que o paciente faça a autoadministração.", isCorrect: false },
+                            { text: "Via inalatória, pois proporciona uma ação local rápida nos pulmões com redução de efeitos sistêmicos.", isCorrect: true },
+                            { text: "Via subcutânea, pois a absorção lenta e constante é ideal para crises emergenciais.", isCorrect: false }
+                        ],
+                        explanations: [
+                            "**Incorreto.** Embora a via IV seja rápida, ela distribui o fármaco por todo o corpo, maximizando o risco de efeitos colaterais sistêmicos (como taquicardia e tremores). A via inalatória é preferível para ação local.",
+                            "**Incorreto.** A via oral é muito lenta para uma crise aguda e também resultaria em maiores efeitos sistêmicos em comparação com a via inalatória.",
+                            "**Correto.** A via inalatória entrega o fármaco diretamente no local de ação (as vias aéreas), proporcionando um início de efeito muito rápido com uma dose total menor. Isso maximiza o efeito terapêutico local e minimiza os efeitos adversos sistêmicos.",
+                            "**Incorreto.** A absorção lenta da via subcutânea a torna inadequada para uma situação de emergência como uma crise asmática grave."
+                        ]
+                    },
+                    {
+                        question: "Um anestesista precisa realizar uma raquianestesia para um procedimento cirúrgico. Em qual local a injeção será administrada e qual o principal risco associado a essa via parenteral altamente especializada?",
+                        options: [
+                            { text: "No espaço epidural entre as meninges; o principal risco é a dor de cabeça pós-procedimento.", isCorrect: false },
+                            { text: "Diretamente no tecido muscular profundo; o principal risco é a lesão de nervos e vasos sanguíneos.", isCorrect: false },
+                            { text: "No espaço subaracnóideo, dentro do líquido cefalorraquidiano (LCS); o principal risco é o de infecção grave, como meningite, por ser um procedimento de alto risco.", isCorrect: true },
+                            { text: "Na derme, a camada mais superficial da pele; o principal risco é a administração de um volume excessivo (superior a 0,1 mL).", isCorrect: false }
+                        ],
+                        explanations: [
+                            "**Incorreto.** A injeção no espaço epidural caracteriza a anestesia peridural (ou epidural), que é diferente da raquianestesia.",
+                            "**Incorreto.** Esta descrição corresponde à via intramuscular.",
+                            "**Correto.** A raquianestesia é, por definição, a administração intratecal, ou seja, dentro do líquor no espaço subaracnóideo. Por violar a barreira protetora do SNC, o risco de introduzir patógenos e causar uma infecção grave como a meningite é uma preocupação primordial.",
+                            "**Incorreto.** Esta descrição corresponde à via intradérmica, usada para testes de alergia e vacina BCG."
+                        ]
+                    }
+                ]
+            },
+            {
+                module: "Módulo 3: Farmacocinética - Absorção e Biodisponibilidade",
+                questions: [
+                    {
+                        question: "O metabolismo de primeira passagem é um fenômeno farmacocinético crucial que afeta significativamente a biodisponibilidade de fármacos administrados por via oral. Qual das seguintes sequências descreve corretamente este processo?",
+                        options: [
+                           { text: "Fármaco é absorvido no estômago -> entra na circulação sistêmica -> é metabolizado nos rins -> parte ativa retorna à circulação.", isCorrect: false },
+                           { text: "Fármaco é administrado via oral -> absorvido no intestino delgado -> entra na veia porta hepática -> sofre metabolização no fígado antes de atingir a circulação sistêmica.", isCorrect: true },
+                           { text: "Fármaco é injetado no músculo -> absorvido pelos capilares locais -> passa pelos pulmões onde é metabolizado -> atinge a circulação sistêmica.", isCorrect: false },
+                           { text: "Fármaco é colocado sob a língua -> absorvido diretamente pela veia cava -> distribuído para os tecidos -> metabolizado no fígado em uma segunda passagem.", isCorrect: false }
+                        ],
+                        explanations: [
+                           "**Incorreto.** A principal absorção ocorre no intestino, não no estômago, e o metabolismo de primeira passagem é primariamente hepático, não renal.",
+                           "**Correto.** Esta é a definição canônica do metabolismo de primeira passagem. O sangue do trato gastrointestinal é drenado pela veia porta para o fígado. Assim, antes de chegar à circulação geral, o fármaco é exposto às enzimas hepáticas, que podem inativar uma fração significativa da dose.",
+                           "**Incorreto.** Esta descrição não corresponde ao metabolismo de primeira passagem, que é específico da via enteral, principalmente a oral.",
+                           "**Incorreto.** A via sublingual evita o metabolismo de primeira passagem porque a drenagem venosa da boca vai para a veia cava superior, e não para a veia porta."
+                        ]
+                    },
+                    {
+                        question: "Um paciente com intoxicação por anfetaminas (pKa = 9,9) é admitido na emergência 45 minutos após a ingestão oral. O médico considera realizar uma lavagem gástrica. Qual é a justificativa farmacocinética, baseada na relação pH/pKa, para a eficácia deste procedimento neste momento?",
+                        options: [
+                           { text: "Sendo uma base forte, a anfetamina é rapidamente absorvida no pH ácido do estômago (pH 1-3), portanto a lavagem gástrica seria ineficaz.", isCorrect: false },
+                           { text: "No ambiente ácido do estômago (pH 1-3), a anfetamina (base fraca) estará predominantemente na sua forma ionizada, que é menos lipossolúvel e, portanto, tem sua absorção pela mucosa gástrica dificultada, permanecendo no estômago.", isCorrect: true },
+                           { text: "O pKa da anfetamina é próximo ao pH do intestino, então a maior parte da absorção ocorre lá. A lavagem gástrica visa apenas remover resíduos não dissolvidos.", isCorrect: false },
+                           { text: "A anfetamina neutraliza o ácido gástrico, elevando o pH do estômago para próximo de 9,9. Isso facilita sua absorção, tornando a lavagem gástrica uma medida de urgência.", isCorrect: false }
+                        ],
+                        explanations: [
+                            "**Incorreto.** Anfetaminas são bases fracas, não fortes. E justamente por serem bases, sua absorção no meio ácido do estômago é muito baixa.",
+                            "**Correto.** A regra é: fármacos ácidos são melhor absorvidos em meio ácido, e fármacos básicos em meio básico. Uma base fraca como a anfetamina (pKa 9,9) em um meio muito ácido (pH 1-3) estará quase que totalmente na forma ionizada (carregada). A forma ionizada é hidrossolúvel e não atravessa a membrana lipídica das células gástricas, ficando 'aprisionada' no estômago e passível de remoção por lavagem.",
+                            "**Incorreto.** A premissa de que a maior absorção ocorre no intestino está correta, mas a justificativa para a lavagem gástrica é farmacocinética: o fármaco tem sua absorção gástrica retardada, o que torna a lavagem eficaz se feita em tempo hábil.",
+                            "**Incorreto.** A quantidade de fármaco ingerida é insuficiente para alterar significativamente o pH do estômago. O pH do meio determina o estado de ionização do fármaco, e não o contrário."
+                        ]
+                    },
+                     {
+                        question: "Um anestésico local, que é uma base fraca, é injetado em um tecido com um processo inflamatório agudo. O paciente relata que a anestesia \"não pegou\". Qual a explicação para esta falha anestésica?",
+                        options: [
+                           { text: "O tecido inflamado aumenta o fluxo sanguíneo local, removendo o anestésico do local de ação antes que ele possa agir.", isCorrect: false },
+                           { text: "A inflamação torna o tecido mais básico (aumento do pH), o que impede a ionização do anestésico, necessária para sua ligação ao receptor.", isCorrect: false },
+                           { text: "O processo inflamatório reduz o pH local (acidose), fazendo com que a maior parte do anestésico (base fraca) se converta para a forma ionizada. Essa forma tem dificuldade em atravessar a membrana dos neurônios para atingir seu local de ação.", isCorrect: true },
+                           { text: "Anestésicos locais são inativados por enzimas liberadas durante la inflamação, independentemente do pH do tecido.", isCorrect: false }
+                        ],
+                        explanations: [
+                           "**Incorreto.** Embora o aumento do fluxo sanguíneo (vasodilatação) na inflamação possa contribuir para remover o fármaco mais rapidamente, a principal causa da falha anestésica é o pH alterado.",
+                           "**Incorreto.** A inflamação causa acidose tecidual, ou seja, uma *redução* do pH, tornando o meio mais ácido.",
+                           "**Correto.** Esta é a explicação clássica. Anestésicos locais (bases fracas) precisam estar na forma não-ionizada (lipossolúvel) para cruzar a membrana do nervo. O pH ácido da inflamação 'aprisiona' o anestésico na forma ionizada (hidrossolúvel) no exterior da célula, impedindo-o de alcançar seu alvo (os canais de sódio) no interior do axônio.",
+                           "**Incorreto.** A inativação não é primariamente enzimática no local, mas sim uma consequência das propriedades físico-químicas do fármaco em um ambiente com pH alterado."
+                        ]
+                    },
+                     {
+                        question: "A biodisponibilidade de um fármaco é um parâmetro que representa a fração da dose que chega à circulação sistêmica na forma ativa. Se a Área Sob a Curva (ASC) de um fármaco administrado por via oral é de 300 mg.h/L e a ASC do mesmo fármaco administrado por via intravenosa é de 500 mg.h/L, qual é a biodisponibilidade oral absoluta deste fármaco?",
+                        options: [
+                           { text: "166%", isCorrect: false },
+                           { text: "60%", isCorrect: true },
+                           { text: "30%", isCorrect: false },
+                           { text: "1,6%", isCorrect: false }
+                        ],
+                        explanations: [
+                            "**Incorreto.** A biodisponibilidade oral não pode ser maior que 100%, que é a referência da via intravenosa.",
+                            "**Correto.** A biodisponibilidade absoluta (F) é calculada como (ASCoral / ASCiv) x 100. Neste caso: (300 / 500) x 100 = 0.6 x 100 = 60%. Isso significa que 60% da dose administrada por via oral chegou à circulação sistêmica de forma ativa.",
+                            "**Incorreto.** Este valor não corresponde ao cálculo correto.",
+                            "**Incorreto.** Este valor não corresponde ao cálculo correto."
+                        ]
+                    },
+                    {
+                        question: "A Glicoproteína-P (gp-P) é um transportador de efluxo presente em várias barreiras do corpo. Qual das seguintes situações clínicas ilustra corretamente a função da gp-P?",
+                        options: [
+                           { text: "Em células cancerígenas, a superexpressão da gp-P aumenta a captação de quimioterápicos, potencializando o tratamento.", isCorrect: false },
+                           { text: "Na barreira hematoencefálica, a gp-P bombeia ativamente fármacos como a loperamida para fora do SNC, restringindo seus efeitos opioides ao TGI e causando constipação.", isCorrect: true },
+                           { text: "No intestino, a gp-P facilita a absorção de fármacos da luz intestinal para a corrente sanguínea, aumentando sua biodisponibilidade.", isCorrect: false },
+                           { text: "A gp-P é essencial para que fármacos hidrossolúveis atravessem a membrana plasmática por difusão facilitada.", isCorrect: false }
+                        ],
+                        explanations: [
+                            "**Incorreto.** O oposto é verdadeiro. A superexpressão da gp-P em células tumorais bombeia os quimioterápicos para *fora* da célula, sendo um importante mecanismo de resistência a múltiplos fármacos.",
+                            "**Correto.** Esta é uma função clássica da gp-P na barreira hematoencefálica (BHE). A loperamida é um opioide, mas por ser um substrato da gp-P, é ativamente expulsa do cérebro. Isso limita sua ação ao TGI, onde causa constipação (um efeito opioide periférico), sem causar os efeitos centrais (analgesia, euforia).",
+                            "**Incorreto.** No intestino, a gp-P bombeia os fármacos que foram absorvidos de volta para a luz intestinal, *reduzindo* sua absorção e biodisponibilidade.",
+                            "**Incorreto.** A gp-P é um transportador de efluxo ativo que utiliza ATP, não estando envolvida na difusão facilitada."
+                        ]
+                    }
+                ]
+            },
+             {
+                module: "Módulo 4: Farmacocinética - Distribuição",
+                questions: [
+                    {
+                        question: "A ligação de fármacos às proteínas plasmáticas, como a albumina, é um fator crucial na distribuição. Qual das seguintes afirmações descreve corretamente as consequências clínicas dessa ligação?",
+                        options: [
+                           { text: "Apenas a fração do fármaco ligada à proteína é farmacologicamente ativa, pois a proteína transporta o fármaco até o seu receptor.", isCorrect: false },
+                           { text: "Fármacos com alta afinidade por proteínas plasmáticas têm sua eliminação acelerada, pois o complexo fármaco-proteína é rapidamente metabolizado no fígado.", isCorrect: false },
+                           { text: "Em um paciente desnutrido com hipoalbuminemia, a dose de um fármaco com alta ligação proteica pode precisar ser reduzida para evitar toxicidade, devido ao aumento da fração livre e ativa do fármaco.", isCorrect: true },
+                           { text: "A competição entre dois fármacos com alta ligação proteica pelo mesmo sítio na albumina resulta na inativação de ambos, levando à perda do efeito terapêutico.", isCorrect: false }
+                        ],
+                        explanations: [
+                           "**Incorreto.** O dogma central da farmacologia é que **apenas a fração livre** do fármaco é farmacologicamente ativa. A fração ligada é um reservatório inativo.",
+                           "**Incorreto.** A ligação às proteínas protege o fármaco da metabolização e da excreção, prolongando sua meia-vida. Apenas a forma livre pode ser metabolizada pelo fígado e excretada pelos rins.",
+                           "**Correto.** Se um paciente tem menos albumina (hipoalbuminemia), haverá menos sítios para o fármaco se ligar. Isso aumenta a proporção do fármaco que fica na forma livre e ativa, podendo levar a concentrações terapêuticas ou tóxicas com doses que seriam normais para um paciente saudável. Portanto, a redução da dose pode ser necessária.",
+                           "**Incorreto.** A competição aumenta a fração livre do fármaco que tem menor afinidade pela proteína. Isso não inativa os fármacos, mas pode *potencializar* o efeito (e a toxicidade) do fármaco deslocado, sendo uma causa importante de interações medicamentosas."
+                        ]
+                    },
+                    {
+                        question: "O Volume aparente de Distribuição (Vd) é um parâmetro farmacocinético teórico. Um fármaco como a Cloroquina apresenta um Vd de aproximadamente 20.000 L em um adulto de 70 kg. O que um Vd tão elevado, que excede em muito o volume total de água corporal, indica clinicamente?",
+                        options: [
+                           { text: "Que o fármaco está restrito ao compartimento plasmático e não se distribui para os tecidos.", isCorrect: false },
+                           { text: "Que o fármaco é extremamente hidrossolúvel e se distribui uniformemente apenas no fluido extracelular.", isCorrect: false },
+                           { text: "Que o fármaco se distribui extensivamente e se acumula em territórios extravasculares, como tecidos e órgãos, resultando em uma baixa concentração plasmática.", isCorrect: true },
+                           { text: "Que o cálculo do Vd está incorreto, pois é impossível que ele represente um volume maior que o do próprio corpo.", isCorrect: false }
+                        ],
+                        explanations: [
+                            "**Incorreto.** Um fármaco restrito ao plasma teria um Vd muito baixo, próximo ao volume do plasma (cerca de 3-5 L).",
+                            "**Incorreto.** Um fármaco distribuído apenas no fluido extracelular teria um Vd em torno de 10-20 L.",
+                            "**Correto.** O Vd é um volume *aparente*, não real. É calculado como Dose/Concentração Plasmática. Se um fármaco se liga avidamente a tecidos (extravascular), sua concentração no plasma será muito baixa. Matematicamente, dividir a dose por um número muito pequeno (concentração) resulta em um Vd muito grande. Portanto, um Vd elevado indica ampla distribuição e sequestro tecidual.",
+                            "**Incorreto.** O Vd é um conceito teórico e pode, sim, exceder em muito o volume corporal real, justamente por refletir o grau de distribuição tecidual, e não um volume fisiológico literal."
+                        ]
+                    },
+                     {
+                        question: "Um paciente de 70 kg está em crise asmática e precisa receber aminofilina por via intravenosa. A faixa terapêutica desejada é de 10 a 20 mg/L e o Vd da aminofilina é de 0,5 L/kg. Qual seria a dose de ataque (em mg) a ser administrada para atingir uma concentração plasmática terapêutica de 15 mg/L?",
+                        options: [
+                           { text: "525 mg", isCorrect: true },
+                           { text: "350 mg", isCorrect: false },
+                           { text: "700 mg", isCorrect: false },
+                           { text: "1050 mg", isCorrect: false }
+                        ],
+                        explanations: [
+                           "**Correto.** O cálculo é: 1) Calcular o Vd total do paciente: 0,5 L/kg * 70 kg = 35 L. 2) Calcular a dose de ataque (Dose = Vd * Concentração desejada): 35 L * 15 mg/L = 525 mg.",
+                           "**Incorreto.** Este seria o resultado se a concentração desejada fosse de 10 mg/L (35 L * 10 mg/L = 350 mg), o limite inferior da faixa terapêutica.",
+                           "**Incorreto.** Este seria o resultado se a concentração desejada fosse de 20 mg/L (35 L * 20 mg/L = 700 mg), o limite superior da faixa terapêutica.",
+                           "**Incorreto.** Este valor não corresponde ao cálculo correto e provavelmente levaria a uma concentração tóxica."
+                        ]
+                    },
+                     {
+                        question: "O propofol é um anestésico geral intravenoso extremamente lipossolúvel. Após a administração em bolus, o paciente perde a consciência rapidamente, mas também a recupera de forma relativamente rápida se a infusão não for contínua. Qual fenômeno explica a rápida diminuição do efeito no SNC?",
+                        options: [
+                           { text: "Eliminação renal acelerada: por ser lipossolúvel, o propofol é rapidamente filtrado e excretado pelos rins.", isCorrect: false },
+                           { text: "Metabolismo de primeira passagem: o propofol passa pelo fígado e é inativado antes mesmo de chegar ao cérebro.", isCorrect: false },
+                           { text: "Redistribuição: O fármaco sai rapidamente do cérebro (órgão ricamente perfundido) e se redistribui para tecidos com menor fluxo sanguíneo, como músculos e, posteriormente, tecido adiposo, diminuindo sua concentração no local de ação.", isCorrect: true },
+                           { text: "Ligação irreversível a proteínas plasmáticas, o que remove o fármaco da circulação e encerra seu efeito.", isCorrect: false }
+                        ],
+                        explanations: [
+                            "**Incorreto.** Fármacos lipossolúveis são mal excretados pelos rins. Eles precisam ser metabolizados no fígado em compostos mais hidrossolúveis antes da eliminação renal.",
+                            "**Incorreto.** O metabolismo de primeira passagem ocorre com a via oral. O propofol é administrado por via intravenosa, evitando este efeito.",
+                            "**Correto.** Este é o princípio fundamental da farmacocinética do propofol. Ele vai primeiro para os órgãos mais vascularizados (cérebro, coração), causando efeito rápido. Em seguida, o equilíbrio se desloca, e ele se move desses órgãos para compartimentos maiores e menos vascularizados (músculo, gordura). Essa saída do cérebro para outros tecidos, chamada redistribuição, é o que encerra o efeito inicial.",
+                            "**Incorreto.** A ligação a proteínas plasmáticas é geralmente reversível. Uma ligação irreversível encerraria o efeito, mas este não é o mecanismo principal para o propofol."
+                        ]
+                    },
+                    {
+                        question: "A Barreira Hematoencefálica (BHE) e a Barreira Placentária são estruturas que restringem a passagem de substâncias. Qual das seguintes afirmações compara corretamente as características e a permeabilidade a fármacos dessas duas barreiras?",
+                        options: [
+                           { text: "Ambas são barreiras absolutas e impenetráveis para todos os fármacos, garantindo proteção total ao SNC e ao feto.", isCorrect: false },
+                           { text: "A BHE permite a passagem de qualquer fármaco, enquanto a placenta é altamente seletiva, bloqueando até mesmo substâncias lipofílicas.", isCorrect: false },
+                           { text: "A BHE é altamente restritiva, exigindo que os fármacos sejam muito lipossolúveis e/ou pequenos para atravessá-la. A barreira placentária não é absoluta, permitindo a passagem da maioria dos fármacos por difusão passiva, especialmente os lipofílicos e pequenos.", isCorrect: true },
+                           { text: "A dopamina atravessa facilmente a BHE, mas a Levo-dopamina (seu precursor) não, sendo este o principal desafio no tratamento do Parkinson.", isCorrect: false }
+                        ],
+                        explanations: [
+                           "**Incorreto.** Nenhuma das duas é uma barreira absoluta. Muitos fármacos podem atravessar ambas, o que é uma grande preocupação clínica, especialmente na gestação.",
+                           "**Incorreto.** A afirmação está invertida. A BHE é extremamente seletiva e restritiva, enquanto a placenta é consideravelmente mais permeável.",
+                           "**Correto.** Esta alternativa descreve com precisão a realidade. A BHE, com suas junções apertadas, é uma barreira muito eficaz que limita a entrada no SNC. A placenta, por outro lado, é mais uma 'peneira' do que uma barreira, permitindo que a maioria dos fármacos, especialmente os lipossolúveis que atravessam membranas facilmente, cheguem ao feto.",
+                           "**Incorreto.** O oposto é verdadeiro. A dopamina não consegue atravessar a BHE. Por isso, no tratamento do Parkinson, administra-se a Levo-dopamina, um precursor que consegue entrar no SNC e ser convertido em dopamina."
+                        ]
+                    }
+                ]
+            }
+        ];
+
+
+        // <!-- LÓGICA DO QUIZ -->
+        const quizContainer = document.getElementById('quiz-container');
+
+        function buildQuiz() {
+            quizData.forEach((moduleData, moduleIndex) => {
+                // Cria o título do módulo
+                const moduleTitle = document.createElement('h2');
+                moduleTitle.className = 'text-2xl font-bold text-gray-800 mb-6 pb-2 border-b-2 border-blue-500';
+                moduleTitle.textContent = moduleData.module;
+                quizContainer.appendChild(moduleTitle);
+
+                // Itera sobre as questões do módulo
+                moduleData.questions.forEach((currentQuestion, questionIndex) => {
+                    const questionId = `m${moduleIndex}q${questionIndex}`;
+                    
+                    // Container da questão
+                    const questionCard = document.createElement('div');
+                    questionCard.className = 'bg-white p-6 rounded-lg shadow-lg mb-8';
+
+                    // Texto da questão
+                    const questionText = document.createElement('p');
+                    questionText.className = 'text-lg font-semibold mb-5';
+                    questionText.textContent = `${questionIndex + 1}. ${currentQuestion.question}`;
+                    questionCard.appendChild(questionText);
+
+                    // Container das opções
+                    const optionsContainer = document.createElement('div');
+                    optionsContainer.className = 'space-y-3';
+                    optionsContainer.id = `options-${questionId}`;
+
+                    // Cria os botões de opção
+                    currentQuestion.options.forEach((option, optionIndex) => {
+                        const optionBtn = document.createElement('button');
+                        optionBtn.innerHTML = `<span class="font-bold mr-2">${String.fromCharCode(65 + optionIndex)}.</span> ${option.text}`;
+                        optionBtn.className = 'option-btn w-full text-left p-4 rounded-md border-2 border-gray-200 bg-gray-50 hover:bg-blue-100 hover:border-blue-300 focus:outline-none focus:ring-2 focus:ring-blue-400';
+                        optionBtn.dataset.correct = option.isCorrect;
+                        
+                        optionBtn.addEventListener('click', () => selectAnswer(optionBtn, questionId));
+                        optionsContainer.appendChild(optionBtn);
+                    });
+
+                    questionCard.appendChild(optionsContainer);
+
+                    // Container das explicações (inicialmente oculto)
+                    const explanationsContainer = document.createElement('div');
+                    explanationsContainer.id = `explanations-${questionId}`;
+                    explanationsContainer.className = 'hidden mt-6 space-y-3';
+
+                    currentQuestion.explanations.forEach((exp, index) => {
+                        const expCard = document.createElement('div');
+                        const isCorrect = currentQuestion.options[index].isCorrect;
+                        expCard.className = `explanation-card p-4 rounded-md text-gray-700 ${isCorrect ? 'correct-explanation' : 'incorrect-explanation'}`;
+                        expCard.innerHTML = `<p><span class="font-bold">${String.fromCharCode(65 + index)}:</span> ${exp}</p>`;
+                        explanationsContainer.appendChild(expCard);
+                    });
+
+                    questionCard.appendChild(explanationsContainer);
+                    quizContainer.appendChild(questionCard);
+                });
+            });
+        }
+        
+        function selectAnswer(selectedBtn, questionId) {
+            const optionsContainer = document.getElementById(`options-${questionId}`);
+            const allOptions = optionsContainer.querySelectorAll('.option-btn');
+            const explanationsContainer = document.getElementById(`explanations-${questionId}`);
+
+            // Desabilita todos os botões para impedir novas respostas
+            allOptions.forEach(btn => {
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-blue-100', 'hover:border-blue-300');
+            });
+
+            // Verifica a resposta e aplica os estilos
+            const isCorrect = selectedBtn.dataset.correct === 'true';
+
+            if (isCorrect) {
+                selectedBtn.classList.remove('bg-gray-50', 'border-gray-200');
+                selectedBtn.classList.add('bg-green-100', 'border-green-500', 'ring-2', 'ring-green-400');
+            } else {
+                selectedBtn.classList.remove('bg-gray-50', 'border-gray-200');
+                selectedBtn.classList.add('bg-red-100', 'border-red-500', 'ring-2', 'ring-red-400');
+                
+                // Encontra e destaca a resposta correta
+                allOptions.forEach(btn => {
+                    if (btn.dataset.correct === 'true') {
+                        btn.classList.remove('bg-gray-50', 'border-gray-200');
+                        btn.classList.add('bg-green-100', 'border-green-500');
+                    }
+                });
+            }
+
+            // Mostra o container de explicações
+            explanationsContainer.classList.remove('hidden');
+        }
+
+        // Inicia o quiz quando a página carregar
+        document.addEventListener('DOMContentLoaded', buildQuiz);
+    </script>
+</body>
+</html>
